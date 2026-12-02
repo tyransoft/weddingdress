@@ -620,7 +620,7 @@ def reservations_list(request):
             )
         except ValueError:
             start_date = ''
-
+   
     if end_date:
         try:
        
@@ -630,7 +630,10 @@ def reservations_list(request):
             )
         except ValueError:
             end_date = ''
+    test_date = request.GET.get('test_date', '').strip()
 
+    if test_date:
+      reservations = reservations.filter(test_at=test_date)
     total_pending = Invoice.objects.filter(
         status=InvoiceStatus.PENDING,
         invoice_type=InvoiceType.RENT
@@ -651,6 +654,7 @@ def reservations_list(request):
             if start_date else '',
         'end_date': end_date
             if end_date else '',
+        'test_date': test_date  if test_date else '',
         'is_today_filter': request.GET.get('today') == '1',
     }
 
@@ -1536,6 +1540,14 @@ def create_invoice(request):
                     pass
             
             invoice.notes = data.get('notes', '')
+            test_at = data.get('test_at')
+
+            if test_at:
+              invoice.test_at = datetime.strptime(
+                            test_at, '%Y-%m-%d'
+              ).date()
+            else:
+               invoice.test_at = None
             invoice.identity_verified = data.get('identity_verified', 'true') in ['true', 'True', '1', 'on']
             
             invoice.save()

@@ -606,6 +606,11 @@ class Invoice(models.Model):
         related_name='invoices', 
         verbose_name='منشئ الفاتورة'
     )
+    test_at = models.DateField(
+      null=True,
+      blank=True,
+      verbose_name='تاريخ البروفة'
+    )
     class Meta:
         verbose_name = 'فاتورة'
         verbose_name_plural = 'الفواتير'
