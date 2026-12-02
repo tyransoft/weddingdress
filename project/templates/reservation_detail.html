@@ -615,6 +615,13 @@
                 <span class="value">{{ reservation.extra_amount|floatformat:2|intcomma }}</span>
             </div>
             {% endif %}
+            {% if reservation.test_at%}
+
+            <div class="info-row">
+                <span class="label">تاريخ البروفة</span>
+                <span class="value" dir="ltr">{{ reservation.test_at|date:'Y-m-d H:i' }}</span>
+            </div>
+            {% endif %}
             {% if reservation.notes %}
             <div class="info-row">
                 <span class="label">ملاحظات</span>
